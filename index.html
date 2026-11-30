@@ -14,7 +14,7 @@ header{background:linear-gradient(135deg,#101b35,#293f70);color:white;padding:22
 header .inner,main{max-width:760px;margin:auto}header .eyebrow{font-size:11px;letter-spacing:.16em;opacity:.8}h1{font-size:23px;margin:7px 0 4px}header p{font-size:13px;margin:0;opacity:.85}
 main{padding:15px 12px 45px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin:0 0 13px;box-shadow:0 2px 8px #1b2c4b08}
 h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:9px}.photo-advice{background:#f8faff;border-color:#cbd6ee}.photo-advice h2{margin-bottom:7px}.photo-advice ul{margin:0;padding-left:1.35em;font-size:13px;line-height:1.7}.num{background:#e8edfb;color:#263f7d;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px}
-.note{font-size:12px;color:var(--muted);line-height:1.65}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid>*{min-width:0}.field{margin:0 0 11px;min-width:0}label{font-size:12px;font-weight:700;display:block;margin:0 0 5px}
+.note{font-size:12px;color:var(--muted);line-height:1.65}.warn{font-size:12px;color:#b42318;font-weight:700;margin:0 0 6px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid>*{min-width:0}.field{margin:0 0 11px;min-width:0}label{font-size:12px;font-weight:700;display:block;margin:0 0 5px}
 input[type=text],input[type=date],textarea,select{width:100%;max-width:100%;min-width:0;height:41px;border:1px solid #cbd3e1;border-radius:9px;padding:0 10px;font:inherit;font-size:14px;background:white;color:var(--ink)}
 input[type=date]{-webkit-appearance:none;appearance:none;display:flex;align-items:center}
 textarea{height:auto;min-height:78px;padding:10px;resize:vertical}
@@ -56,7 +56,11 @@ footer{text-align:center;color:#758096;font-size:11px;padding:5px}
 </section>
 <section class="card">
 <h2><span class="num">1</span>観察場所と方位</h2>
-<div class="field"><label for="place">観察場所</label><input id="place" type="text" placeholder="例：学校のグラウンド"></div>
+<div class="field">
+  <label for="place">観察場所</label>
+  <p class="warn">※自宅の住所や番地、マンション名などの個人情報は入力しないでください。</p>
+  <input id="place" type="text" placeholder="例：学校のグラウンド、〇〇公園、自宅のベランダ">
+</div>
 <div class="grid">
 <div class="field"><label for="date">観察日</label><input id="date" type="date"></div>
 <div class="field"><label for="direction">観察した方角</label><select id="direction"><option>北</option><option>南</option><option>東</option><option>西</option><option>その他</option></select></div>
@@ -109,7 +113,7 @@ footer{text-align:center;color:#758096;font-size:11px;padding:5px}
 
 <section class="card">
 <h2><span class="num">5</span>先生にPDFを提出</h2>
-<p class="note">①「PDFを作成・保存」からPDFをスマホに保存します。<br>②下のボタンから提出フォームを開き（未ログインの場合はログイン）、保存したPDFを添付して送信してください。</p>
+<p class="note">①「PDFを作成・保存」からPDFをスマホに保存します。<br>②下のボタンから提出用フォームを開き（未ログインの場合はログイン）、保存したPDFを添付して送信してください。</p>
 <a class="primary wide button" href="https://forms.gle/jyJirW5UCtQF9pPH8" target="_blank" rel="noopener">提出フォームを開いてPDFを提出する</a>
 <div class="status" id="uploadStatus" role="status">PDFファイル名には「学年・組・番号・名前」が自動で入ります。</div>
 </section>
