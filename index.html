@@ -73,4 +73,478 @@ footer{text-align:center;color:#758096;font-size:11px;padding:5px}
 <section class="card photo-advice" aria-label="星空を撮影するときのアドバイス">
 <h2>📷 星空を撮影するときのポイント</h2>
 <ul>
-<li>
+<li>星空・夜景専用の撮影アプリを使おう。</li>
+<li>ISO感度・シャッタースピード・露出を調整しよう。</li>
+<li>三脚などでスマートフォンを固定し、撮影中は動かさない。</li>
+</ul>
+<div class="link-row">
+  <a class="chip-link" href="https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/skymap.cgi" target="_blank" rel="noopener">🔭 国立天文台 今日のほしぞら（星座早見）</a>
+  <a class="chip-link" href="https://stellarium-web.org/" target="_blank" rel="noopener">✨ Stellarium Web（Webプラネタリウム）</a>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="num">1</span>観察場所と方位</h2>
+<div class="field">
+  <label for="place">観察場所</label>
+  <p class="warn">※自宅の住所や番地、マンション名などの個人情報は入力しないでください。</p>
+  <input id="place" type="text" placeholder="例：学校のグラウンド、〇〇公園、自宅のベランダ">
+</div>
+<div class="grid">
+<div class="field"><label for="date">観察日</label><input id="date" type="date"></div>
+<div class="field"><label for="direction">観察した方角</label><select id="direction"><option>北</option><option>北東</option><option>東</option><option>南東</option><option>南</option><option>南西</option><option>西</option><option>北西</option><option>その他</option></select></div>
+</div>
+
+<div class="compass-box">
+  <div class="compass-top">
+    <span class="compass-title">🧭 スマホの方位コンパスで向いている方角を確認</span>
+    <button type="button" class="mini-btn" id="startCompass">コンパスを起動</button>
+  </div>
+  <div class="compass-panel" id="compassPanel">
+    <div class="dial"><div class="needle" id="compassNeedle"></div></div>
+    <div class="compass-readout">
+      <div class="compass-dir" id="compassDirText">計測中…</div>
+      <div class="compass-deg" id="compassDegText">スマホを水平に持ってカメラの向きに向けてください</div>
+    </div>
+    <button type="button" class="mini-btn accent" id="applyDirection">この方角をセット</button>
+  </div>
+</div>
+
+<div class="grid">
+<div class="field"><label for="grade">学年</label><select id="grade"><option value="">選択してください</option><option value="1年">1年</option><option value="2年">2年</option><option value="3年">3年</option></select></div>
+<div class="field"><label for="className">組</label><select id="className"><option value="">選択してください</option><option value="1組">1組</option><option value="2組">2組</option><option value="3組">3組</option><option value="4組">4組</option><option value="5組">5組</option><option value="6組">6組</option><option value="7組">7組</option><option value="8組">8組</option><option value="9組">9組</option><option value="10組">10組</option></select></div>
+<div class="field"><label for="number">出席番号</label><select id="number"><option value="">選択してください</option><option value="1番">1番</option><option value="2番">2番</option><option value="3番">3番</option><option value="4番">4番</option><option value="5番">5番</option><option value="6番">6番</option><option value="7番">7番</option><option value="8番">8番</option><option value="9番">9番</option><option value="10番">10番</option><option value="11番">11番</option><option value="12番">12番</option><option value="13番">13番</option><option value="14番">14番</option><option value="15番">15番</option><option value="16番">16番</option><option value="17番">17番</option><option value="18番">18番</option><option value="19番">19番</option><option value="20番">20番</option><option value="21番">21番</option><option value="22番">22番</option><option value="23番">23番</option><option value="24番">24番</option><option value="25番">25番</option><option value="26番">26番</option><option value="27番">27番</option><option value="28番">28番</option><option value="29番">29番</option><option value="30番">30番</option><option value="31番">31番</option><option value="32番">32番</option><option value="33番">33番</option><option value="34番">34番</option><option value="35番">35番</option><option value="36番">36番</option><option value="37番">37番</option><option value="38番">38番</option><option value="39番">39番</option><option value="40番">40番</option></select></div>
+<div class="field"><label for="student">名前</label><input id="student" type="text" placeholder="名前"></div>
+</div>
+<p class="note">撮影は同じ場所・同じ方角から行い、スマホをできるだけ動かさないようにしましょう。30分ごとに計３枚撮影します。</p>
+</section>
+
+<section class="card">
+<h2><span class="num">2</span>写真を３枚登録</h2>
+<div class="photos">
+<div class="photo"><b>① １枚目</b><img id="thumb0" alt="１枚目のプレビュー"><input id="file0" type="file" accept="image/*"><label for="time0" style="margin-top:8px">撮影時刻</label><input id="time0" type="datetime-local"></div>
+<div class="photo"><b>② ２枚目</b><img id="thumb1" alt="２枚目のプレビュー"><input id="file1" type="file" accept="image/*"><label for="time1" style="margin-top:8px">撮影時刻</label><input id="time1" type="datetime-local"></div>
+<div class="photo"><b>③ ３枚目</b><img id="thumb2" alt="３枚目のプレビュー"><input id="file2" type="file" accept="image/*"><label for="time2" style="margin-top:8px">撮影時刻</label><input id="time2" type="datetime-local"></div>
+</div>
+<div class="actions"><button class="secondary" id="reset">写真をすべて消去</button></div>
+<div class="status" id="photoStatus" role="status">写真を３枚登録してください。登録した写真はブラウザに自動保存され、「写真をすべて消去」を押すまで保持されます。</div>
+</section>
+
+<section class="card">
+<h2><span class="num">3</span>考察・振り返り</h2>
+<div class="field"><label for="features">３．（考察）注目した星の動きや観察して気づいたこと</label><textarea id="features" placeholder="注目した星や星座の移動する向き・速さ、星どうしの位置関係、観察して気づいたことなどを書こう。"></textarea></div>
+<div class="field"><label for="reflection">４．観察を振り返って</label><textarea id="reflection" placeholder="今回の観察を通して分かったことや、感想・工夫したこと・反省点などを書こう。"></textarea></div>
+</section>
+
+<section class="card">
+<h2><span class="num">4</span>レポートを作成・PDF保存</h2>
+<div class="actions">
+  <button class="primary" id="pdf">PDFを作成・保存</button>
+  <button class="secondary" id="makeReport">プレビュー更新</button>
+  <button class="secondary" id="saveDraft">一時保存</button>
+</div>
+<div class="status" id="pdfStatus" role="status">下のプレビューの見た目のままA4・1ページのPDFとして保存されます。</div>
+<div style="height:12px"></div>
+<div class="report-wrap">
+<div id="printArea" class="report">
+<h3>星の動きを観察しよう</h3><div class="sub">天体の観察レポート</div>
+<p id="rstudent"></p>
+<h4>１．観察場所と方位</h4><p id="rplace"></p><p id="rdirection"></p>
+<h4>２．撮影した写真（結果）</h4><div class="reportphotos" id="rphotos"></div>
+<h4>３．（考察）注目した星の動きや観察して気づいたこと</h4><p id="rfeatures" class="resulttext"></p>
+<h4>４．観察を振り返って</h4><p id="rreflection" class="resulttext"></p>
+<p class="small" style="text-align:right;margin-top:14px">星空観察レポートメーカー</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="num">5</span>先生にPDFを提出</h2>
+<p class="note">①「PDFを作成・保存」からPDFをスマホに保存します。<br>②下のボタンから提出用フォームを開き（未ログインの場合はログイン）、保存したPDFを添付して送信してください。</p>
+<a class="primary wide button" href="https://forms.gle/jyJirW5UCtQF9pPH8" target="_blank" rel="noopener">提出フォームを開いてPDFを提出する</a>
+<div class="status" id="uploadStatus" role="status">PDFファイル名には「学年・組・番号・名前」が自動で入ります。</div>
+</section>
+<footer>星空観察レポートメーカー</footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let imgs=[null,null,null],urls=[null,null,null];
+const FIELD_IDS=['place','date','direction','grade','className','number','student','time0','time1','time2','features','reflection'];
+
+function status(s){$('photoStatus').textContent=s}
+
+// 方位コンパス機能
+let compassActive=false, currentDirLabel='北';
+const DIRS_8=['北','北東','東','南東','南','南西','西','北西'];
+function degToDir8(deg){
+ const idx=Math.round(((deg%360)+360)%360/45)%8;
+ return DIRS_8[idx];
+}
+function handleOrientation(e){
+ let heading=null;
+ if(typeof e.webkitCompassHeading==='number'){
+  heading=e.webkitCompassHeading;
+ }else if(e.alpha!==null){
+  heading=(360-e.alpha)%360;
+ }
+ if(heading===null||Number.isNaN(heading))return;
+ const deg=Math.round(heading)%360;
+ currentDirLabel=degToDir8(deg);
+ $('compassDirText').textContent=currentDirLabel+'（約'+deg+'°）';
+ $('compassDegText').textContent='スマホの上端が向いている方角です';
+ $('compassNeedle').style.transform='rotate('+(-deg)+'deg)';
+}
+$('startCompass').onclick=async()=>{
+ $('compassPanel').classList.add('active');
+ if(compassActive)return;
+ try{
+  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+   const perm=await DeviceOrientationEvent.requestPermission();
+   if(perm!=='granted'){
+    $('compassDirText').textContent='センサーの許可が必要です';
+    $('compassDegText').textContent='ブラウザの設定から「動作と方向」を許可してください';
+    return;
+   }
+  }
+  if('ondeviceorientationabsolute' in window){
+   window.addEventListener('deviceorientationabsolute',handleOrientation,true);
+  }else if('ondeviceorientation' in window){
+   window.addEventListener('deviceorientation',handleOrientation,true);
+  }else{
+   $('compassDirText').textContent='コンパス非対応の端末です';
+   $('compassDegText').textContent='上のプルダウンから手動で方角を選択してください';
+   return;
+  }
+  compassActive=true;
+  $('startCompass').textContent='計測中';
+  setTimeout(()=>{
+   if($('compassDirText').textContent==='計測中…'){
+    $('compassDirText').textContent='センサー値を取得できません';
+    $('compassDegText').textContent='PCや非対応機種の場合は上のプルダウンから直接選んでください';
+   }
+  },2500);
+ }catch(err){
+  $('compassDirText').textContent='コンパスを起動できませんでした';
+  $('compassDegText').textContent='上のプルダウンから手動で方角を選択してください';
+ }
+};
+$('applyDirection').onclick=()=>{
+ if(DIRS_8.includes(currentDirLabel)){
+  $('direction').value=currentDirLabel;
+  saveFieldsToStorage();
+  $('compassDegText').textContent='観察した方角に「'+currentDirLabel+'」をセットしました！';
+ }
+};
+
+// IndexedDBを使って写真Blobを永続保存する
+const DB_NAME='starReportDB', STORE_NAME='photos';
+function openPhotoDB(){
+ return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window))return reject(new Error('IndexedDB非対応'));
+  const req=indexedDB.open(DB_NAME,1);
+  req.onupgradeneeded=e=>{
+   const db=e.target.result;
+   if(!db.objectStoreNames.contains(STORE_NAME))db.createObjectStore(STORE_NAME);
+  };
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+}
+async function savePhotoToDB(index,blob){
+ try{
+  const db=await openPhotoDB();
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(STORE_NAME,'readwrite');
+   tx.objectStore(STORE_NAME).put(blob,'photo_'+index);
+   tx.oncomplete=resolve;
+   tx.onerror=()=>reject(tx.error);
+  });
+  db.close();
+ }catch(e){}
+}
+async function loadPhotoFromDB(index){
+ try{
+  const db=await openPhotoDB();
+  const blob=await new Promise((resolve,reject)=>{
+   const tx=db.transaction(STORE_NAME,'readonly');
+   const req=tx.objectStore(STORE_NAME).get('photo_'+index);
+   req.onsuccess=()=>resolve(req.result||null);
+   req.onerror=()=>reject(req.error);
+  });
+  db.close();
+  return blob;
+ }catch(e){return null;}
+}
+async function clearPhotosFromDB(){
+ try{
+  const db=await openPhotoDB();
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(STORE_NAME,'readwrite');
+   tx.objectStore(STORE_NAME).clear();
+   tx.oncomplete=resolve;
+   tx.onerror=()=>reject(tx.error);
+  });
+  db.close();
+ }catch(e){}
+}
+
+function saveFieldsToStorage(){
+ const data={};
+ FIELD_IDS.forEach(id=>{if($(id))data[id]=$(id).value});
+ try{localStorage.setItem('starReportFields',JSON.stringify(data));}catch(e){}
+ makeReport(true);
+}
+FIELD_IDS.forEach(id=>{
+ const el=$(id);
+ if(el){
+  el.addEventListener('input',saveFieldsToStorage);
+  el.addEventListener('change',saveFieldsToStorage);
+ }
+});
+
+async function applyPhotoBlob(i,blob){
+ const u=URL.createObjectURL(blob), im=new Image();
+ await new Promise((resolve,reject)=>{
+  im.onload=resolve;
+  im.onerror=()=>reject(new Error('表示できませんでした。'));
+  im.src=u;
+ });
+ if(urls[i])URL.revokeObjectURL(urls[i]);
+ imgs[i]=im;
+ urls[i]=u;
+ $('thumb'+i).src=u;
+}
+
+async function compressPhoto(file){
+ const MAX_EDGE=1400, TARGET_BYTES=900*1024;
+ let source=null, sourceCanvas=null;
+ try{
+  if('createImageBitmap' in window){source=await createImageBitmap(file);}
+  else{
+   const originalUrl=URL.createObjectURL(file);
+   try{source=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('画像を読み込めませんでした。'));im.src=originalUrl;});}
+   finally{URL.revokeObjectURL(originalUrl);}
+  }
+  const sw=source.width||source.naturalWidth, sh=source.height||source.naturalHeight;
+  let edge=Math.min(MAX_EDGE,Math.max(sw,sh)), bestBlob=null;
+  const qualities=[0.76,0.68,0.60,0.54];
+  for(let attempt=0;attempt<8;attempt++){
+   const scale=Math.min(1,edge/Math.max(sw,sh));
+   const w=Math.max(1,Math.round(sw*scale)), h=Math.max(1,Math.round(sh*scale));
+   if(sourceCanvas){sourceCanvas.width=1;sourceCanvas.height=1;}
+   sourceCanvas=document.createElement('canvas');sourceCanvas.width=w;sourceCanvas.height=h;
+   sourceCanvas.getContext('2d').drawImage(source,0,0,w,h);
+   for(const q of qualities){
+    const blob=await new Promise((resolve,reject)=>sourceCanvas.toBlob(b=>b?resolve(b):reject(new Error('圧縮に失敗しました。')),'image/jpeg',q));
+    bestBlob=blob;
+    if(blob.size<=TARGET_BYTES)return blob;
+   }
+   edge=Math.round(edge*0.86);
+   if(edge<900)break;
+  }
+  return bestBlob;
+ }finally{
+  if(source&&typeof source.close==='function')source.close();
+  if(sourceCanvas){sourceCanvas.width=1;sourceCanvas.height=1;}
+ }
+}
+
+[0,1,2].forEach(i=>$('file'+i).addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(!f.type.startsWith('image/')){status('画像ファイルを選んでください。');return;}
+ status((i+1)+'枚目の写真を読み込んでいます…');
+ try{
+  const blob=await compressPhoto(f);
+  await applyPhotoBlob(i,blob);
+  await savePhotoToDB(i,blob);
+  status((i+1)+'枚目を登録・保存しました（'+(f.size/1024/1024).toFixed(1)+'MB → '+(blob.size/1024/1024).toFixed(1)+'MB）。');
+  makeReport(true);
+ }catch(err){
+  status('写真を読み込めませんでした。JPEG形式などの写真を選び直してください。');
+  e.target.value='';
+ }
+}));
+
+$('reset').onclick=async()=>{
+ if(!confirm('登録した３枚の写真をすべて消去しますか？'))return;
+ imgs=[null,null,null];
+ urls.forEach(u=>u&&URL.revokeObjectURL(u));
+ urls=[null,null,null];
+ [0,1,2].forEach(i=>{$('file'+i).value='';$('thumb'+i).removeAttribute('src')});
+ await clearPhotosFromDB();
+ makeReport(true);
+ status('保存されていた写真をすべて消去しました。');
+};
+
+function makeReport(silent=false){
+ if(!silent && imgs.some(x=>!x)){
+  $('pdfStatus').classList.remove('ok');
+  $('pdfStatus').textContent='先に写真を３枚すべて登録してください。';
+  return false;
+ }
+ const v=id=>$(id).value.trim()||'（未入力）';
+ $('rstudent').textContent=v('grade')+v('className')+v('number')+' '+v('student');
+ $('rplace').textContent='観察場所：'+v('place')+'（観察日：'+v('date')+'）';
+ $('rdirection').textContent='観察した方位：'+v('direction');
+ $('rphotos').replaceChildren();
+ [0,1,2].forEach(i=>{
+  let wrap=document.createElement('div'),cap=document.createElement('div');
+  if(urls[i]){
+   let pic=document.createElement('div');
+   pic.className='photo-slot';
+   pic.style.backgroundImage='url("'+urls[i]+'")';
+   pic.setAttribute('role','img');
+   pic.setAttribute('aria-label','撮影写真'+(i+1));
+   wrap.appendChild(pic);
+  }else{
+   let empty=document.createElement('div');
+   empty.style.cssText='width:100%;aspect-ratio:4/3;background:#101b35;color:#9aa6bd;font-size:10px;display:grid;place-items:center;border-radius:3px;margin-bottom:3px';
+   empty.textContent='写真'+(i+1)+'未登録';
+   wrap.appendChild(empty);
+  }
+  cap.className='small';cap.style.textAlign='center';
+  cap.textContent='写真'+(i+1)+' '+($('time'+i).value?$('time'+i).value.replace('T',' '):'日時未入力');
+  wrap.appendChild(cap);$('rphotos').appendChild(wrap);
+ });
+ $('rfeatures').textContent=v('features');
+ $('rreflection').textContent=v('reflection');
+ return !imgs.some(x=>!x);
+}
+
+$('makeReport').onclick=()=>{
+ if(makeReport()){
+  $('pdfStatus').classList.remove('ok');
+  $('pdfStatus').textContent='プレビューを更新しました。';
+  $('printArea').scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+};
+
+function loadScriptFrom(url){
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src=url;script.async=true;
+  const timer=setTimeout(()=>{script.remove();reject(new Error('タイムアウト'))},12000);
+  script.onload=()=>{clearTimeout(timer);resolve()};
+  script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('読み込み失敗'))};
+  document.head.appendChild(script);
+ });
+}
+async function ensurePdfLibraries(){
+ if(!window.html2canvas){
+  const urls=[
+   'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+   'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js',
+   'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
+  ];
+  let loaded=false;
+  for(const url of urls){try{await loadScriptFrom(url);if(window.html2canvas){loaded=true;break}}catch(e){}}
+  if(!loaded)throw new Error('画面変換部品を読み込めませんでした。通信環境を確認してください。');
+ }
+ if(!window.jspdf||!window.jspdf.jsPDF){
+  const urls=[
+   'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js',
+   'https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js',
+   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js'
+  ];
+  let loaded=false;
+  for(const url of urls){try{await loadScriptFrom(url);if(window.jspdf&&window.jspdf.jsPDF){loaded=true;break}}catch(e){}}
+  if(!loaded)throw new Error('PDF出力部品を読み込めませんでした。通信環境を確認してください。');
+ }
+}
+
+function buildPdfFilename(){
+ const parts=[$('grade').value,$('className').value,$('number').value,$('student').value]
+  .map(s=>s.trim().replace(/[\\/:*?"<>|]/g,''))
+  .filter(Boolean);
+ return parts.length?'星空観察レポート_'+parts.join('_')+'.pdf':'星空観察レポート.pdf';
+}
+
+$('pdf').onclick=async()=>{
+ if(!makeReport())return;
+ const btn=$('pdf'),info=$('pdfStatus'),target=$('printArea');
+ btn.disabled=true;btn.textContent='PDFを作成中…';
+ info.classList.remove('ok');
+ info.textContent='プレビューのままPDFを作成しています…';
+ let cloneHost=null;
+ try{
+  await ensurePdfLibraries();
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+
+  // スマホ画面でもA4レイアウトが崩れないよう680px幅のクローンを生成してキャプチャ
+  cloneHost=document.createElement('div');
+  cloneHost.style.cssText='position:fixed;left:-10000px;top:0;width:680px;background:#ffffff;z-index:-1';
+  const clone=target.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.classList.add('pdf-clone');
+  cloneHost.appendChild(clone);
+  document.body.appendChild(cloneHost);
+
+  const w=680;
+  const h=Math.round(clone.scrollHeight);
+  const shot=await window.html2canvas(clone,{
+   scale:3,
+   backgroundColor:'#ffffff',
+   useCORS:true,
+   logging:false,
+   width:w,
+   height:h,
+   scrollX:0,
+   scrollY:0
+  });
+
+  const jpg=shot.toDataURL('image/jpeg',0.82);
+  const PDF=window.jspdf.jsPDF;
+  const pdf=new PDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+  const pageW=210,pageH=297,margin=10;
+  const fitScale=Math.min((pageW-margin*2)/shot.width,(pageH-margin*2)/shot.height);
+  const imageW=shot.width*fitScale,imageH=shot.height*fitScale;
+  pdf.addImage(jpg,'JPEG',(pageW-imageW)/2,margin,imageW,imageH,undefined,'FAST');
+  const filename=buildPdfFilename();
+  pdf.save(filename);
+  info.classList.add('ok');
+  info.textContent='「'+filename+'」を保存しました！下の「提出フォームを開いてPDFを提出する」から提出してください。';
+ }catch(err){
+  info.classList.remove('ok');
+  info.textContent='PDFを作成できませんでした。'+(err&&err.message?err.message:'')+' ページを再読み込みして、もう一度お試しください。';
+ }finally{
+  if(cloneHost)cloneHost.remove();
+  btn.disabled=false;btn.textContent='PDFを作成・保存';
+ }
+};
+
+$('saveDraft').onclick=()=>{
+ saveFieldsToStorage();
+ $('pdfStatus').classList.add('ok');
+ $('pdfStatus').textContent='入力内容と写真をブラウザに保存しました（「写真をすべて消去」を押すまで保持されます）。';
+};
+
+async function restoreAll(){
+ try{
+  const d=JSON.parse(localStorage.getItem('starReportFields')||'{}');
+  Object.keys(d).forEach(id=>{if($(id))$(id).value=d[id]});
+ }catch(e){}
+
+ let restoredCount=0;
+ for(let i=0;i<3;i++){
+  if(imgs[i])continue;
+  const blob=await loadPhotoFromDB(i);
+  if(blob){
+   try{
+    await applyPhotoBlob(i,blob);
+    restoredCount++;
+   }catch(e){}
+  }
+ }
+ makeReport(true);
+ if(restoredCount>0){
+  status('前回登録した写真（'+restoredCount+'枚）を復元しました。消す場合は「写真をすべて消去」を押してください。');
+ }
+}
+
+restoreAll();
+window.addEventListener('pageshow',e=>{if(e.persisted)restoreAll();});
+})();
+</script>
+</body>
+</html>
