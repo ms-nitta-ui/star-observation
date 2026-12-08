@@ -13,11 +13,29 @@
 header{background:linear-gradient(135deg,#101b35,#293f70);color:white;padding:22px 16px 25px}
 header .inner,main{max-width:760px;margin:auto}header .eyebrow{font-size:11px;letter-spacing:.16em;opacity:.8}h1{font-size:23px;margin:7px 0 4px}header p{font-size:13px;margin:0;opacity:.85}
 main{padding:15px 12px 45px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin:0 0 13px;box-shadow:0 2px 8px #1b2c4b08}
-h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:9px}.photo-advice{background:#f8faff;border-color:#cbd6ee}.photo-advice h2{margin-bottom:7px}.photo-advice ul{margin:0;padding-left:1.35em;font-size:13px;line-height:1.7}.num{background:#e8edfb;color:#263f7d;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px}
+h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:9px}.photo-advice{background:#f8faff;border-color:#cbd6ee}.photo-advice h2{margin-bottom:7px}.photo-advice ul{margin:0 0 10px;padding-left:1.35em;font-size:13px;line-height:1.7}.num{background:#e8edfb;color:#263f7d;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px}
+.link-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip-link{display:inline-flex;align-items:center;gap:5px;background:white;border:1px solid #b9c7e6;color:#233d7b;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none}
+.chip-link:active{background:#eef2fb}
 .note{font-size:12px;color:var(--muted);line-height:1.65}.warn{font-size:12px;color:#b42318;font-weight:700;margin:0 0 6px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid>*{min-width:0}.field{margin:0 0 11px;min-width:0}label{font-size:12px;font-weight:700;display:block;margin:0 0 5px}
 input[type=text],input[type=date],textarea,select{width:100%;max-width:100%;min-width:0;height:41px;border:1px solid #cbd3e1;border-radius:9px;padding:0 10px;font:inherit;font-size:14px;background:white;color:var(--ink)}
 input[type=date]{-webkit-appearance:none;appearance:none;display:flex;align-items:center}
 textarea{height:auto;min-height:78px;padding:10px;resize:vertical}
+.compass-box{background:#f4f7fd;border:1px solid #d5dff2;border-radius:11px;padding:10px 12px;margin:2px 0 12px}
+.compass-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.compass-title{font-size:12px;font-weight:700;color:#22386b}
+.compass-panel{display:none;align-items:center;gap:12px;margin-top:10px;padding-top:10px;border-top:1px dashed #cbd6ee}
+.compass-panel.active{display:flex}
+.dial{width:54px;height:54px;border-radius:50%;background:#101b35;color:white;position:relative;flex-shrink:0;display:grid;place-items:center;font-size:10px;font-weight:700;border:2px solid #8ea4d8}
+.dial::before{content:"N";position:absolute;top:3px;left:50%;transform:translateX(-50%);color:#ff6b6b;font-size:9px}
+.needle{width:4px;height:36px;position:relative;transition:transform .12s linear}
+.needle::before{content:"";position:absolute;top:0;left:0;border-left:2px solid transparent;border-right:2px solid transparent;border-bottom:18px solid #ff5a5f}
+.needle::after{content:"";position:absolute;bottom:0;left:0;border-left:2px solid transparent;border-right:2px solid transparent;border-top:18px solid #cbd5e1}
+.compass-readout{flex:1;min-width:0}
+.compass-dir{font-size:16px;font-weight:800;color:#101b35}
+.compass-deg{font-size:11px;color:var(--muted);margin-top:2px}
+.mini-btn{padding:7px 11px;font-size:12px;border-radius:8px;font-weight:700;border:1px solid #b9c7e6;background:white;color:#233d7b;cursor:pointer}
+.mini-btn.accent{background:var(--blue);color:white;border-color:var(--blue)}
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.photo{min-width:0;background:#f3f5f9;border-radius:10px;padding:8px}.photo b{font-size:12px;display:block;margin-bottom:6px}.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#101b35;border-radius:6px;display:block}.photo input[type=file]{width:100%;font-size:10px;margin-top:7px}
 .photo input[type=datetime-local]{width:100%;max-width:100%;min-width:0;height:30px;border:1px solid #cbd3e1;border-radius:7px;padding:0 4px;font:inherit;font-size:11px;background:white;color:var(--ink);-webkit-appearance:none;appearance:none;display:flex;align-items:center}
 button,.button{border:0;border-radius:10px;padding:12px 14px;font-size:14px;font-weight:700;cursor:pointer;text-align:center;display:inline-block;text-decoration:none}
@@ -34,8 +52,14 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .report .small{font-size:9px;color:#596273}
 .report .reportphotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
 .report .reportphotos>div{min-width:0;text-align:center}
-.reportphotos img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#081020;border-radius:3px;display:block;margin-bottom:3px}
+.reportphotos .photo-slot{width:100%;aspect-ratio:4/3;background:#081020;background-size:contain;background-position:center;background-repeat:no-repeat;border-radius:3px;margin-bottom:3px}
 .report .resulttext{font-size:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;min-height:36px;padding:2px 0}
+/* PDFキャプチャ時のみPC幅固定で美しく出力するクローン用スタイル */
+.report.pdf-clone{width:680px!important;max-width:680px!important;padding:20px!important;box-shadow:none!important}
+.report.pdf-clone h3{font-size:20px!important}
+.report.pdf-clone h4{font-size:12px!important}
+.report.pdf-clone p,.report.pdf-clone .resulttext{font-size:11px!important}
+.report.pdf-clone .reportphotos{gap:10px!important}
 footer{text-align:center;color:#758096;font-size:11px;padding:5px}
 @media(max-width:420px){
  .card{padding:13px}.photos{gap:5px}.photo{padding:5px}.photo input[type=datetime-local]{font-size:9.5px;height:28px;padding:0 3px}.grid{gap:7px}
@@ -49,377 +73,4 @@ footer{text-align:center;color:#758096;font-size:11px;padding:5px}
 <section class="card photo-advice" aria-label="星空を撮影するときのアドバイス">
 <h2>📷 星空を撮影するときのポイント</h2>
 <ul>
-<li>星空・夜景専用の撮影アプリを使おう。</li>
-<li>ISO感度・シャッタースピード・露出を調整しよう。</li>
-<li>三脚などでスマートフォンを固定し、撮影中は動かさない。</li>
-</ul>
-</section>
-<section class="card">
-<h2><span class="num">1</span>観察場所と方位</h2>
-<div class="field">
-  <label for="place">観察場所</label>
-  <p class="warn">※自宅の住所や番地、マンション名などの個人情報は入力しないでください。</p>
-  <input id="place" type="text" placeholder="例：学校のグラウンド、〇〇公園、自宅のベランダ">
-</div>
-<div class="grid">
-<div class="field"><label for="date">観察日</label><input id="date" type="date"></div>
-<div class="field"><label for="direction">観察した方角</label><select id="direction"><option>北</option><option>南</option><option>東</option><option>西</option><option>その他</option></select></div>
-<div class="field"><label for="grade">学年</label><select id="grade"><option value="">選択してください</option><option value="1年">1年</option><option value="2年">2年</option><option value="3年">3年</option></select></div>
-<div class="field"><label for="className">組</label><select id="className"><option value="">選択してください</option><option value="1組">1組</option><option value="2組">2組</option><option value="3組">3組</option><option value="4組">4組</option><option value="5組">5組</option><option value="6組">6組</option><option value="7組">7組</option><option value="8組">8組</option><option value="9組">9組</option><option value="10組">10組</option></select></div>
-<div class="field"><label for="number">出席番号</label><select id="number"><option value="">選択してください</option><option value="1番">1番</option><option value="2番">2番</option><option value="3番">3番</option><option value="4番">4番</option><option value="5番">5番</option><option value="6番">6番</option><option value="7番">7番</option><option value="8番">8番</option><option value="9番">9番</option><option value="10番">10番</option><option value="11番">11番</option><option value="12番">12番</option><option value="13番">13番</option><option value="14番">14番</option><option value="15番">15番</option><option value="16番">16番</option><option value="17番">17番</option><option value="18番">18番</option><option value="19番">19番</option><option value="20番">20番</option><option value="21番">21番</option><option value="22番">22番</option><option value="23番">23番</option><option value="24番">24番</option><option value="25番">25番</option><option value="26番">26番</option><option value="27番">27番</option><option value="28番">28番</option><option value="29番">29番</option><option value="30番">30番</option><option value="31番">31番</option><option value="32番">32番</option><option value="33番">33番</option><option value="34番">34番</option><option value="35番">35番</option><option value="36番">36番</option><option value="37番">37番</option><option value="38番">38番</option><option value="39番">39番</option><option value="40番">40番</option></select></div>
-<div class="field"><label for="student">名前</label><input id="student" type="text" placeholder="名前"></div>
-</div>
-<p class="note">撮影は同じ場所・同じ方角から行い、スマホをできるだけ動かさないようにしましょう。30分ごとに計３枚撮影します。</p>
-</section>
-
-<section class="card">
-<h2><span class="num">2</span>写真を３枚登録</h2>
-<div class="photos">
-<div class="photo"><b>① １枚目</b><img id="thumb0" alt="１枚目のプレビュー"><input id="file0" type="file" accept="image/*"><label for="time0" style="margin-top:8px">撮影時刻</label><input id="time0" type="datetime-local"></div>
-<div class="photo"><b>② ２枚目</b><img id="thumb1" alt="２枚目のプレビュー"><input id="file1" type="file" accept="image/*"><label for="time1" style="margin-top:8px">撮影時刻</label><input id="time1" type="datetime-local"></div>
-<div class="photo"><b>③ ３枚目</b><img id="thumb2" alt="３枚目のプレビュー"><input id="file2" type="file" accept="image/*"><label for="time2" style="margin-top:8px">撮影時刻</label><input id="time2" type="datetime-local"></div>
-</div>
-<div class="actions"><button class="secondary" id="reset">写真をすべて消去</button></div>
-<div class="status" id="photoStatus" role="status">写真を３枚登録してください。登録した写真はブラウザに自動保存され、「写真をすべて消去」を押すまで保持されます。</div>
-</section>
-
-<section class="card">
-<h2><span class="num">3</span>観察結果・考察</h2>
-<div class="field"><label for="features">星の動き方の特徴</label><textarea id="features" placeholder="星の移動する向きや、星どうしの位置関係などを書こう。"></textarea></div>
-<div class="field"><label for="reflection">気付いたこと・考察・振り返り</label><textarea id="reflection" placeholder="観察して気付いたことや、考えたこと、今回の観察を振り返って分かったことを書こう。"></textarea></div>
-</section>
-
-<section class="card">
-<h2><span class="num">4</span>レポートを作成・PDF保存</h2>
-<div class="actions">
-  <button class="primary" id="pdf">PDFを作成・保存</button>
-  <button class="secondary" id="makeReport">プレビュー更新</button>
-  <button class="secondary" id="saveDraft">一時保存</button>
-</div>
-<div class="status" id="pdfStatus" role="status">下のプレビューの見た目のままA4・1ページのPDFとして保存されます。</div>
-<div style="height:12px"></div>
-<div class="report-wrap">
-<div id="printArea" class="report">
-<h3>星の動きを観察しよう</h3><div class="sub">天体の観察レポート</div>
-<p id="rstudent"></p>
-<h4>１．観察場所と方位</h4><p id="rplace"></p><p id="rdirection"></p>
-<h4>２．撮影した写真</h4><div class="reportphotos" id="rphotos"></div>
-<h4>３．星の動き方の特徴</h4><p id="rfeatures" class="resulttext"></p>
-<h4>４．気付いたこと・考察・振り返り</h4><p id="rreflection" class="resulttext"></p>
-<p class="small" style="text-align:right;margin-top:14px">星空観察レポートメーカー</p>
-</div>
-</div>
-</section>
-
-<section class="card">
-<h2><span class="num">5</span>先生にPDFを提出</h2>
-<p class="note">①「PDFを作成・保存」からPDFをスマホに保存します。<br>②下のボタンから提出用フォームを開き（未ログインの場合はログイン）、保存したPDFを添付して送信してください。</p>
-<a class="primary wide button" href="https://forms.gle/jyJirW5UCtQF9pPH8" target="_blank" rel="noopener">提出フォームを開いてPDFを提出する</a>
-<div class="status" id="uploadStatus" role="status">PDFファイル名には「学年・組・番号・名前」が自動で入ります。</div>
-</section>
-<footer>星空観察レポートメーカー</footer>
-</main>
-<script>
-(()=>{
-const $=id=>document.getElementById(id);
-let imgs=[null,null,null],urls=[null,null,null];
-const FIELD_IDS=['place','date','direction','grade','className','number','student','time0','time1','time2','features','reflection'];
-
-function status(s){$('photoStatus').textContent=s}
-
-// IndexedDBを使って写真Blobを永続保存する
-const DB_NAME='starReportDB', STORE_NAME='photos';
-function openPhotoDB(){
- return new Promise((resolve,reject)=>{
-  if(!('indexedDB' in window))return reject(new Error('IndexedDB非対応'));
-  const req=indexedDB.open(DB_NAME,1);
-  req.onupgradeneeded=e=>{
-   const db=e.target.result;
-   if(!db.objectStoreNames.contains(STORE_NAME))db.createObjectStore(STORE_NAME);
-  };
-  req.onsuccess=()=>resolve(req.result);
-  req.onerror=()=>reject(req.error);
- });
-}
-async function savePhotoToDB(index,blob){
- try{
-  const db=await openPhotoDB();
-  await new Promise((resolve,reject)=>{
-   const tx=db.transaction(STORE_NAME,'readwrite');
-   tx.objectStore(STORE_NAME).put(blob,'photo_'+index);
-   tx.oncomplete=resolve;
-   tx.onerror=()=>reject(tx.error);
-  });
-  db.close();
- }catch(e){}
-}
-async function loadPhotoFromDB(index){
- try{
-  const db=await openPhotoDB();
-  const blob=await new Promise((resolve,reject)=>{
-   const tx=db.transaction(STORE_NAME,'readonly');
-   const req=tx.objectStore(STORE_NAME).get('photo_'+index);
-   req.onsuccess=()=>resolve(req.result||null);
-   req.onerror=()=>reject(req.error);
-  });
-  db.close();
-  return blob;
- }catch(e){return null;}
-}
-async function clearPhotosFromDB(){
- try{
-  const db=await openPhotoDB();
-  await new Promise((resolve,reject)=>{
-   const tx=db.transaction(STORE_NAME,'readwrite');
-   tx.objectStore(STORE_NAME).clear();
-   tx.oncomplete=resolve;
-   tx.onerror=()=>reject(tx.error);
-  });
-  db.close();
- }catch(e){}
-}
-
-function saveFieldsToStorage(){
- const data={};
- FIELD_IDS.forEach(id=>{if($(id))data[id]=$(id).value});
- try{localStorage.setItem('starReportFields',JSON.stringify(data));}catch(e){}
- makeReport(true);
-}
-FIELD_IDS.forEach(id=>{
- const el=$(id);
- if(el){
-  el.addEventListener('input',saveFieldsToStorage);
-  el.addEventListener('change',saveFieldsToStorage);
- }
-});
-
-async function applyPhotoBlob(i,blob){
- const u=URL.createObjectURL(blob), im=new Image();
- await new Promise((resolve,reject)=>{
-  im.onload=resolve;
-  im.onerror=()=>reject(new Error('表示できませんでした。'));
-  im.src=u;
- });
- if(urls[i])URL.revokeObjectURL(urls[i]);
- imgs[i]=im;
- urls[i]=u;
- $('thumb'+i).src=u;
-}
-
-async function compressPhoto(file){
- const MAX_EDGE=1400, TARGET_BYTES=900*1024;
- let source=null, sourceCanvas=null;
- try{
-  if('createImageBitmap' in window){source=await createImageBitmap(file);}
-  else{
-   const originalUrl=URL.createObjectURL(file);
-   try{source=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('画像を読み込めませんでした。'));im.src=originalUrl;});}
-   finally{URL.revokeObjectURL(originalUrl);}
-  }
-  const sw=source.width||source.naturalWidth, sh=source.height||source.naturalHeight;
-  let edge=Math.min(MAX_EDGE,Math.max(sw,sh)), bestBlob=null;
-  const qualities=[0.76,0.68,0.60,0.54];
-  for(let attempt=0;attempt<8;attempt++){
-   const scale=Math.min(1,edge/Math.max(sw,sh));
-   const w=Math.max(1,Math.round(sw*scale)), h=Math.max(1,Math.round(sh*scale));
-   if(sourceCanvas){sourceCanvas.width=1;sourceCanvas.height=1;}
-   sourceCanvas=document.createElement('canvas');sourceCanvas.width=w;sourceCanvas.height=h;
-   sourceCanvas.getContext('2d').drawImage(source,0,0,w,h);
-   for(const q of qualities){
-    const blob=await new Promise((resolve,reject)=>sourceCanvas.toBlob(b=>b?resolve(b):reject(new Error('圧縮に失敗しました。')),'image/jpeg',q));
-    bestBlob=blob;
-    if(blob.size<=TARGET_BYTES)return blob;
-   }
-   edge=Math.round(edge*0.86);
-   if(edge<900)break;
-  }
-  return bestBlob;
- }finally{
-  if(source&&typeof source.close==='function')source.close();
-  if(sourceCanvas){sourceCanvas.width=1;sourceCanvas.height=1;}
- }
-}
-
-[0,1,2].forEach(i=>$('file'+i).addEventListener('change',async e=>{
- const f=e.target.files[0];if(!f)return;
- if(!f.type.startsWith('image/')){status('画像ファイルを選んでください。');return;}
- status((i+1)+'枚目の写真を読み込んでいます…');
- try{
-  const blob=await compressPhoto(f);
-  await applyPhotoBlob(i,blob);
-  await savePhotoToDB(i,blob);
-  status((i+1)+'枚目を登録・保存しました（'+(f.size/1024/1024).toFixed(1)+'MB → '+(blob.size/1024/1024).toFixed(1)+'MB）。');
-  makeReport(true);
- }catch(err){
-  status('写真を読み込めませんでした。JPEG形式などの写真を選び直してください。');
-  e.target.value='';
- }
-}));
-
-$('reset').onclick=async()=>{
- if(!confirm('登録した３枚の写真をすべて消去しますか？'))return;
- imgs=[null,null,null];
- urls.forEach(u=>u&&URL.revokeObjectURL(u));
- urls=[null,null,null];
- [0,1,2].forEach(i=>{$('file'+i).value='';$('thumb'+i).removeAttribute('src')});
- await clearPhotosFromDB();
- makeReport(true);
- status('保存されていた写真をすべて消去しました。');
-};
-
-function makeReport(silent=false){
- if(!silent && imgs.some(x=>!x)){
-  $('pdfStatus').textContent='先に写真を３枚すべて登録してください。';
-  return false;
- }
- const v=id=>$(id).value.trim()||'（未入力）';
- $('rstudent').textContent=v('grade')+v('className')+v('number')+' '+v('student');
- $('rplace').textContent='観察場所：'+v('place')+'（観察日：'+v('date')+'）';
- $('rdirection').textContent='観察した方位：'+v('direction');
- $('rphotos').replaceChildren();
- [0,1,2].forEach(i=>{
-  let wrap=document.createElement('div'),cap=document.createElement('div');
-  if(urls[i]){
-   let pic=document.createElement('img');
-   pic.src=urls[i];pic.alt='撮影写真'+(i+1);
-   wrap.appendChild(pic);
-  }else{
-   let empty=document.createElement('div');
-   empty.style.cssText='width:100%;aspect-ratio:4/3;background:#101b35;color:#9aa6bd;font-size:10px;display:grid;place-items:center;border-radius:3px;margin-bottom:3px';
-   empty.textContent='写真'+(i+1)+'未登録';
-   wrap.appendChild(empty);
-  }
-  cap.className='small';cap.style.textAlign='center';
-  cap.textContent='写真'+(i+1)+' '+($('time'+i).value?$('time'+i).value.replace('T',' '):'日時未入力');
-  wrap.appendChild(cap);$('rphotos').appendChild(wrap);
- });
- $('rfeatures').textContent=v('features');
- $('rreflection').textContent=v('reflection');
- return !imgs.some(x=>!x);
-}
-
-$('makeReport').onclick=()=>{
- if(makeReport()){
-  $('pdfStatus').textContent='プレビューを更新しました。';
-  $('printArea').scrollIntoView({behavior:'smooth',block:'nearest'});
- }
-};
-
-function loadScriptFrom(url){
- return new Promise((resolve,reject)=>{
-  const script=document.createElement('script');
-  script.src=url;script.async=true;
-  const timer=setTimeout(()=>{script.remove();reject(new Error('タイムアウト'))},12000);
-  script.onload=()=>{clearTimeout(timer);resolve()};
-  script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('読み込み失敗'))};
-  document.head.appendChild(script);
- });
-}
-async function ensurePdfLibraries(){
- if(!window.html2canvas){
-  const urls=[
-   'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
-   'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js',
-   'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
-  ];
-  let loaded=false;
-  for(const url of urls){try{await loadScriptFrom(url);if(window.html2canvas){loaded=true;break}}catch(e){}}
-  if(!loaded)throw new Error('画面変換部品を読み込めませんでした。通信環境を確認してください。');
- }
- if(!window.jspdf||!window.jspdf.jsPDF){
-  const urls=[
-   'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js',
-   'https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js',
-   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js'
-  ];
-  let loaded=false;
-  for(const url of urls){try{await loadScriptFrom(url);if(window.jspdf&&window.jspdf.jsPDF){loaded=true;break}}catch(e){}}
-  if(!loaded)throw new Error('PDF出力部品を読み込めませんでした。通信環境を確認してください。');
- }
-}
-
-function buildPdfFilename(){
- const parts=[$('grade').value,$('className').value,$('number').value,$('student').value]
-  .map(s=>s.trim().replace(/[\\/:*?"<>|]/g,''))
-  .filter(Boolean);
- return parts.length?'星空観察レポート_'+parts.join('_')+'.pdf':'星空観察レポート.pdf';
-}
-
-$('pdf').onclick=async()=>{
- if(!makeReport())return;
- const btn=$('pdf'),info=$('pdfStatus'),target=$('printArea');
- btn.disabled=true;btn.textContent='PDFを作成中…';
- info.textContent='プレビューのままPDFを作成しています…';
- try{
-  await ensurePdfLibraries();
-  await Promise.all(Array.from(target.querySelectorAll('img')).map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve()));
-  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-
-  const rect=target.getBoundingClientRect();
-  const w=Math.round(rect.width);
-  const h=Math.round(target.scrollHeight);
-  const shot=await window.html2canvas(target,{
-   scale:3,
-   backgroundColor:'#ffffff',
-   useCORS:true,
-   logging:false,
-   width:w,
-   height:h,
-   scrollX:0,
-   scrollY:-window.scrollY
-  });
-
-  const jpg=shot.toDataURL('image/jpeg',0.82);
-  const PDF=window.jspdf.jsPDF;
-  const pdf=new PDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
-  const pageW=210,pageH=297,margin=10;
-  const fitScale=Math.min((pageW-margin*2)/shot.width,(pageH-margin*2)/shot.height);
-  const imageW=shot.width*fitScale,imageH=shot.height*fitScale;
-  pdf.addImage(jpg,'JPEG',(pageW-imageW)/2,margin,imageW,imageH,undefined,'FAST');
-  const filename=buildPdfFilename();
-  pdf.save(filename);
-  info.classList.add('ok');
-  info.textContent='「'+filename+'」を保存しました！下の「提出フォームを開いてPDFを提出する」から提出してください。';
- }catch(err){
-  info.classList.remove('ok');
-  info.textContent='PDFを作成できませんでした。'+(err&&err.message?err.message:'')+' ページを再読み込みして、もう一度お試しください。';
- }finally{
-  btn.disabled=false;btn.textContent='PDFを作成・保存';
- }
-};
-
-$('saveDraft').onclick=()=>{
- saveFieldsToStorage();
- $('pdfStatus').classList.remove('ok');
- $('pdfStatus').textContent='入力内容と写真をブラウザに保存しました（「写真をすべて消去」を押すまで保持されます）。';
-};
-
-async function restoreAll(){
- try{
-  const d=JSON.parse(localStorage.getItem('starReportFields')||'{}');
-  Object.keys(d).forEach(id=>{if($(id))$(id).value=d[id]});
- }catch(e){}
-
- let restoredCount=0;
- for(let i=0;i<3;i++){
-  if(imgs[i])continue;
-  const blob=await loadPhotoFromDB(i);
-  if(blob){
-   try{
-    await applyPhotoBlob(i,blob);
-    restoredCount++;
-   }catch(e){}
-  }
- }
- makeReport(true);
- if(restoredCount>0){
-  status('前回登録した写真（'+restoredCount+'枚）を復元しました。消す場合は「写真をすべて消去」を押してください。');
- }
-}
-
-restoreAll();
-window.addEventListener('pageshow',e=>{if(e.persisted)restoreAll();});
-})();
-</script>
-</body>
-</html>
+<li>
